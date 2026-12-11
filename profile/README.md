@@ -111,6 +111,44 @@ flowchart LR
 - [**gpu-runtime**](https://github.com/synanton/gpu-runtime) investigates isolated GPU execution infrastructure.
 - [**security-provider**](https://github.com/synanton/security-provider) and [**adaptive-intelligence**](https://github.com/synanton/adaptive-intelligence) support ongoing security and intelligence research.
 
+### Experimental knowledge research: Ontony and GraphLab
+
+Two additional projects explore the semantic and graph foundations that may inform the platform. **Both are active research/prototyping efforts—not production-ready Synanton components, supported services, or recommended dependencies.** Their interfaces and eventual roles remain subject to experiment results and explicit integration decisions.
+
+| Project | Research focus | Current maturity |
+|---|---|---|
+| [**ontony**](https://github.com/synanton/ontony) | Domain-specialized small language models (SLMs) for extracting ontology-conformant, evidence-grounded semantic assertions from enterprise documents. It studies ontology conditioning, fine-tuning, evidence fidelity, abstention, evaluation quality, and inference economics. | Active prototyping and proof of concept. Extraction contracts, datasets, model experiments, and validation are evolving; no production extraction service or generally validated model is claimed. |
+| [**graphlab**](https://github.com/synanton/graphlab) | A standalone research workbench for source-scoped knowledge graphs, evidence and provenance, ontology projections, entity identity, graph lifecycle, and structural/semantic retrieval. | Active prototyping and proof of concept. It has runnable research slices and experimental contracts, but is not a production graph subsystem or replacement for platform capabilities. |
+
+#### How they relate to Synanton
+
+Ontony and GraphLab investigate adjacent stages of a possible knowledge-construction path. Ontony studies how to produce trustworthy semantic contributions; GraphLab studies how those contributions can be represented, composed, queried, revised, and evaluated as graphs. They are intentionally independently runnable so that research results do not depend on—or prematurely constrain—the platform architecture.
+
+```mermaid
+flowchart LR
+    Docs[Enterprise documents] --> Ontony[Ontony<br/>Domain-specialized extraction]
+    Ontony -->|Versioned assertions<br/>Evidence · ontology · provenance| GraphLab[GraphLab<br/>Graph and retrieval experiments]
+    GraphLab -->|Measured findings<br/>Validated contracts| Platform[Synanton Platform]
+    Platform --> Ingestion[Synflux<br/>Ingestion and orchestration]
+    Ingestion --> Ontology[Syntology<br/>Ontology and validation]
+    Ontology --> Graph[Relix<br/>Graph reasoning]
+    Platform -. "Governance, security,<br/>contracts and lifecycle" .-> Ontony
+    Platform -. "Future integration only<br/>after explicit validation" .-> GraphLab
+```
+
+The intended relationship is **research-to-platform, not a current runtime dependency**:
+
+- **Ontony → platform:** experiments may inform a bounded extraction capability that produces versioned assertions with exact source evidence and explicit ontology/contract versions. Any production path must pass independent quality, security, provenance, and operational gates.
+- **Ontony → GraphLab:** evidence-bearing, versioned extraction outputs can be used as inputs to graph-construction experiments. GraphLab can help test how assertions behave across sources and ontology projections without making the extraction model authoritative.
+- **GraphLab → platform:** findings may inform graph representation, projection, identity, provenance, lifecycle, and retrieval designs—areas that map conceptually to platform components such as Syntology and Relix. Adoption requires explicit contracts, compatibility decisions, and platform-level acceptance; GraphLab itself is not currently embedded in the platform.
+- **Platform remains the integration boundary:** production ingestion, authorization, tenant isolation, governed ontology management, persistence, and operational lifecycle belong to platform-owned components and contracts—not to these research PoCs.
+
+The projects must not be read as a committed delivery roadmap. A successful experiment may contribute a design, contract, benchmark, or selectively adopted implementation; an unsuccessful experiment may be discarded without destabilizing the platform.
+
+#### Public and private repositories
+
+Synanton development spans both public and private repositories. Public repositories expose selected implementations, research artifacts, and contracts; some supporting code, integration work, experiments, and operational material remain private. The public project map is therefore intentionally not a complete inventory, and the absence of a private component from this profile should not be interpreted as absence of ongoing work. Private code is not implied to be publicly available or independently adoptable.
+
 See the [Synanton organization](https://github.com/synanton) for the broader repository list and each repository for its implementation status.
 
 ## Research method
