@@ -8,6 +8,19 @@ Synanton investigates how enterprise information can become **structured, securi
 
 Synanton is both a software platform and an engineering-research project. We make architectural hypotheses explicit, implement them in open-source components, and evaluate them through reproducible experiments where possible.
 
+## Current delivery focus
+
+**Synanton Platform is the main product and the primary delivery focus.** The near-term objective is to turn the approved architecture and existing component implementations into a reproducible, secure, end-to-end knowledge-processing vertical slice, with measurable acceptance evidence. The platform—not the research repositories—is the integration and operational boundary.
+
+The supporting projects have distinct roles:
+
+- **Ontony** researches ontology-specialized SLM extraction and evidence-aware semantic integration. It is an experimental research track; its outputs are not currently a production dependency of Platform.
+- **GraphLab** researches graph representation, provenance, ontology projections, and graph retrieval. It is an independent workbench; it is not the Platform graph runtime.
+- **Books** consolidates the engineering and research knowledge into a maintained publication series. It documents the work; it is not a software delivery dependency.
+
+The intended flow is research and engineering evidence informing selective Platform capabilities—not a commitment to integrate every experiment. Platform contracts, security, acceptance tests, and operational readiness determine what is adopted.
+
+
 **Start here:** [Synanton Guides](https://synanton.github.io/guides/) · [Platform](https://github.com/synanton/platform) · [Roadmap](https://github.com/synanton/.github/blob/main/profile/ROADMAP.md)
 
 ---
@@ -150,6 +163,12 @@ The projects must not be read as a committed delivery roadmap. A successful expe
 Synanton development spans both public and private repositories. Public repositories expose selected implementations, research artifacts, and contracts; some supporting code, integration work, experiments, and operational material remain private. The public project map is therefore intentionally not a complete inventory, and the absence of a private component from this profile should not be interpreted as absence of ongoing work. Private code is not implied to be publicly available or independently adoptable.
 
 See the [Synanton organization](https://github.com/synanton) for the broader repository list and each repository for its implementation status.
+
+
+
+### Engineering knowledge and publications
+
+[**books**](https://github.com/synanton/books) is the publication and engineering-knowledge repository. It captures the architecture, implementation decisions, experiments, and lessons learned across Synanton. The books are supporting documentation and should be read alongside the current repository specifications and implementation evidence; a published chapter does not supersede a live contract or prove that a capability is implemented.
 
 ## Research method
 
